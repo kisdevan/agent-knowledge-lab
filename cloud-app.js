@@ -33,7 +33,7 @@
     document.body.appendChild(el);
   }
   async function activate(session){
-    const mine=++generation;if(!session?.user){if(current)await current.stop();current=null;pendingSession=null;authReady=true;accountName='';useDocs(guestState());paint();render();return;}
+    const mine=++generation;window.labAccount?.(client,session?.user);if(location.hash==='#review')render();if(!session?.user){if(current)await current.stop();current=null;pendingSession=null;authReady=true;accountName='';useDocs(guestState());paint();render();return;}
     if(current && current.user===session.user.id)return;
     loading=true;pendingSession=session;status='클라우드 기록 불러오는 중…';startWait();
     const next=new LabSync(client,session.user.id,localStorage,notice);
